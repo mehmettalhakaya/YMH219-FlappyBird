@@ -2,6 +2,15 @@
 
 C# ve Windows Forms ile geliştirilen bir engellerden geçme oyunu. Oyuncu W tuşuyla kuşu yükseltir ve iki hareketli engel grubunun arasından geçerek puan toplar. Kuş ikonu, şeffaf arka planlı bir PNG olarak uygulamaya gömülüdür.
 
+## İndir ve oyna
+
+1. [Windows için FlappyBird v1.0.0 sürümünü indir](https://github.com/mehmettalhakaya/FlappyBird/releases/download/v1.0.0/FlappyBird-v1.0.0-Windows.zip).
+2. ZIP dosyasını bir klasöre çıkart.
+3. Klasördeki `FlappyBird.exe` dosyasını aç.
+4. **Yeni Oyun** düğmesine tıkla ve **W** tuşuna aralıklı basarak yüksel.
+
+Bilgisayarında .NET Framework 4.7.2 veya uyumlu daha yeni bir .NET Framework sürümü bulunmalıdır. Oyun taşınabilir bir Windows uygulamasıdır ve kurulum sihirbazı gerektirmez.
+
 ## Oynanış
 
 ![FlappyBird oynanışı](docs/images/oynanis.gif)
