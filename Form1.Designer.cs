@@ -15,6 +15,7 @@
         {
             if (disposing && (components != null))
             {
+                this.picOyuncu.Image?.Dispose();
                 components.Dispose();
             }
             base.Dispose(disposing);
@@ -29,19 +30,23 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             this.pnlOyun = new System.Windows.Forms.Panel();
+            this.lblGameOver = new System.Windows.Forms.Label();
+            this.pnlEngel2Alt = new System.Windows.Forms.Panel();
+            this.pnlEngel2Ust = new System.Windows.Forms.Panel();
+            this.pnlEngel1Alt = new System.Windows.Forms.Panel();
             this.pnlEngel1Ust = new System.Windows.Forms.Panel();
             this.pnlZemin = new System.Windows.Forms.Panel();
             this.picOyuncu = new System.Windows.Forms.PictureBox();
-            this.pnlEngel1Alt = new System.Windows.Forms.Panel();
-            this.pnlEngel2Ust = new System.Windows.Forms.Panel();
-            this.pnlEngel2Alt = new System.Windows.Forms.Panel();
             this.lblBaslik = new System.Windows.Forms.Label();
             this.lblKontrol = new System.Windows.Forms.Label();
             this.lblSkor = new System.Windows.Forms.Label();
             this.btnYeniOyun = new System.Windows.Forms.Button();
-            this.lblGameOver = new System.Windows.Forms.Label();
+            this.lblImza = new System.Windows.Forms.Label();
             this.tmrOyun = new System.Windows.Forms.Timer(this.components);
+            this.tmrImza = new System.Windows.Forms.Timer(this.components);
+            this.lblGitHub = new System.Windows.Forms.Label();
             this.pnlOyun.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picOyuncu)).BeginInit();
             this.SuspendLayout();
@@ -61,6 +66,46 @@
             this.pnlOyun.Name = "pnlOyun";
             this.pnlOyun.Size = new System.Drawing.Size(640, 400);
             this.pnlOyun.TabIndex = 0;
+            // 
+            // lblGameOver
+            // 
+            this.lblGameOver.BackColor = System.Drawing.Color.White;
+            this.lblGameOver.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
+            this.lblGameOver.ForeColor = System.Drawing.Color.MidnightBlue;
+            this.lblGameOver.Location = new System.Drawing.Point(170, 150);
+            this.lblGameOver.Name = "lblGameOver";
+            this.lblGameOver.Size = new System.Drawing.Size(300, 70);
+            this.lblGameOver.TabIndex = 6;
+            this.lblGameOver.Text = "Game Over";
+            this.lblGameOver.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblGameOver.Visible = false;
+            // 
+            // pnlEngel2Alt
+            // 
+            this.pnlEngel2Alt.BackColor = System.Drawing.Color.SeaGreen;
+            this.pnlEngel2Alt.Location = new System.Drawing.Point(580, 275);
+            this.pnlEngel2Alt.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            this.pnlEngel2Alt.Name = "pnlEngel2Alt";
+            this.pnlEngel2Alt.Size = new System.Drawing.Size(50, 95);
+            this.pnlEngel2Alt.TabIndex = 5;
+            // 
+            // pnlEngel2Ust
+            // 
+            this.pnlEngel2Ust.BackColor = System.Drawing.Color.SeaGreen;
+            this.pnlEngel2Ust.Location = new System.Drawing.Point(580, 0);
+            this.pnlEngel2Ust.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            this.pnlEngel2Ust.Name = "pnlEngel2Ust";
+            this.pnlEngel2Ust.Size = new System.Drawing.Size(50, 140);
+            this.pnlEngel2Ust.TabIndex = 4;
+            // 
+            // pnlEngel1Alt
+            // 
+            this.pnlEngel1Alt.BackColor = System.Drawing.Color.SeaGreen;
+            this.pnlEngel1Alt.Location = new System.Drawing.Point(320, 235);
+            this.pnlEngel1Alt.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            this.pnlEngel1Alt.Name = "pnlEngel1Alt";
+            this.pnlEngel1Alt.Size = new System.Drawing.Size(50, 135);
+            this.pnlEngel1Alt.TabIndex = 3;
             // 
             // pnlEngel1Ust
             // 
@@ -82,40 +127,15 @@
             // 
             // picOyuncu
             // 
-            this.picOyuncu.BackColor = System.Drawing.Color.Gold;
+            this.picOyuncu.BackColor = System.Drawing.Color.Transparent;
+            this.picOyuncu.Image = ((System.Drawing.Image)(resources.GetObject("picOyuncu.Image")));
             this.picOyuncu.Location = new System.Drawing.Point(100, 160);
             this.picOyuncu.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.picOyuncu.Name = "picOyuncu";
             this.picOyuncu.Size = new System.Drawing.Size(30, 30);
+            this.picOyuncu.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.picOyuncu.TabIndex = 0;
             this.picOyuncu.TabStop = false;
-            // 
-            // pnlEngel1Alt
-            // 
-            this.pnlEngel1Alt.BackColor = System.Drawing.Color.SeaGreen;
-            this.pnlEngel1Alt.Location = new System.Drawing.Point(320, 235);
-            this.pnlEngel1Alt.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            this.pnlEngel1Alt.Name = "pnlEngel1Alt";
-            this.pnlEngel1Alt.Size = new System.Drawing.Size(50, 135);
-            this.pnlEngel1Alt.TabIndex = 3;
-            // 
-            // pnlEngel2Ust
-            // 
-            this.pnlEngel2Ust.BackColor = System.Drawing.Color.SeaGreen;
-            this.pnlEngel2Ust.Location = new System.Drawing.Point(580, 0);
-            this.pnlEngel2Ust.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            this.pnlEngel2Ust.Name = "pnlEngel2Ust";
-            this.pnlEngel2Ust.Size = new System.Drawing.Size(50, 140);
-            this.pnlEngel2Ust.TabIndex = 4;
-            // 
-            // pnlEngel2Alt
-            // 
-            this.pnlEngel2Alt.BackColor = System.Drawing.Color.SeaGreen;
-            this.pnlEngel2Alt.Location = new System.Drawing.Point(580, 275);
-            this.pnlEngel2Alt.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            this.pnlEngel2Alt.Name = "pnlEngel2Alt";
-            this.pnlEngel2Alt.Size = new System.Drawing.Size(50, 95);
-            this.pnlEngel2Alt.TabIndex = 5;
             // 
             // lblBaslik
             // 
@@ -124,9 +144,9 @@
             this.lblBaslik.ForeColor = System.Drawing.Color.MidnightBlue;
             this.lblBaslik.Location = new System.Drawing.Point(20, 13);
             this.lblBaslik.Name = "lblBaslik";
-            this.lblBaslik.Size = new System.Drawing.Size(133, 32);
+            this.lblBaslik.Size = new System.Drawing.Size(220, 32);
             this.lblBaslik.TabIndex = 1;
-            this.lblBaslik.Text = "Kuş Uçuşu";
+            this.lblBaslik.Text = "MTK - Flappy Bird";
             // 
             // lblKontrol
             // 
@@ -160,29 +180,44 @@
             this.btnYeniOyun.Text = "Yeni Oyun";
             this.btnYeniOyun.UseVisualStyleBackColor = false;
             // 
-            // lblGameOver
+            // lblImza
             // 
-            this.lblGameOver.BackColor = System.Drawing.Color.White;
-            this.lblGameOver.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
-            this.lblGameOver.ForeColor = System.Drawing.Color.MidnightBlue;
-            this.lblGameOver.Location = new System.Drawing.Point(170, 150);
-            this.lblGameOver.Name = "lblGameOver";
-            this.lblGameOver.Size = new System.Drawing.Size(300, 70);
-            this.lblGameOver.TabIndex = 6;
-            this.lblGameOver.Text = "Game Over";
-            this.lblGameOver.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.lblGameOver.Visible = false;
+            this.lblImza.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.lblImza.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(95)))), ((int)(((byte)(143)))), ((int)(((byte)(47)))));
+            this.lblImza.Location = new System.Drawing.Point(21, 518);
+            this.lblImza.Name = "lblImza";
+            this.lblImza.Size = new System.Drawing.Size(640, 48);
+            this.lblImza.TabIndex = 5;
+            this.lblImza.Text = "mtkaya.me";
+            this.lblImza.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // tmrOyun
             // 
             this.tmrOyun.Interval = 25;
+            // 
+            // tmrImza
+            // 
+            this.tmrImza.Interval = 50;
+            // 
+            // lblGitHub
+            // 
+            this.lblGitHub.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.lblGitHub.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(95)))), ((int)(((byte)(143)))), ((int)(((byte)(47)))));
+            this.lblGitHub.Location = new System.Drawing.Point(18, 471);
+            this.lblGitHub.Name = "lblGitHub";
+            this.lblGitHub.Size = new System.Drawing.Size(640, 48);
+            this.lblGitHub.TabIndex = 6;
+            this.lblGitHub.Text = "GitHub: mehmettalhakaya";
+            this.lblGitHub.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.ClientSize = new System.Drawing.Size(680, 500);
+            this.ClientSize = new System.Drawing.Size(680, 575);
+            this.Controls.Add(this.lblGitHub);
+            this.Controls.Add(this.lblImza);
             this.Controls.Add(this.btnYeniOyun);
             this.Controls.Add(this.lblSkor);
             this.Controls.Add(this.lblKontrol);
@@ -190,12 +225,13 @@
             this.Controls.Add(this.pnlOyun);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.KeyPreview = true;
             this.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.MaximizeBox = false;
             this.Name = "Form1";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Kuş Uçuşu";
+            this.Text = "Flappy Bird";
             this.Load += new System.EventHandler(this.Form1_Load);
             this.pnlOyun.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.picOyuncu)).EndInit();
@@ -218,7 +254,10 @@
         private System.Windows.Forms.Label lblSkor;
         private System.Windows.Forms.Label lblGameOver;
         private System.Windows.Forms.Button btnYeniOyun;
+        private System.Windows.Forms.Label lblImza;
         private System.Windows.Forms.Timer tmrOyun;
+        private System.Windows.Forms.Timer tmrImza;
+        private System.Windows.Forms.Label lblGitHub;
     }
 }
 

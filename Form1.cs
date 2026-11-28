@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Drawing;
-using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
 namespace FlappyBird
@@ -11,6 +10,7 @@ namespace FlappyBird
         private readonly Stopwatch sureOlcer = new Stopwatch();
         private Oyun oyun;
         private bool wBasili;
+        private double imzaRenkAcisi;
 
         public Form1()
         {
@@ -18,13 +18,12 @@ namespace FlappyBird
             DoubleBuffered = true;
             btnYeniOyun.Click += YeniOyun_Click;
             tmrOyun.Tick += OyunZamani_Tick;
+            tmrImza.Tick += ImzaRengi_Tick;
             KeyDown += Oyun_KeyDown;
             KeyUp += Oyun_KeyUp;
             KeyPress += Oyun_KeyPress;
             Deactivate += Oyun_Deactivate;
             Activated += Oyun_Activated;
-            picOyuncu.BackColor = Color.Transparent;
-            picOyuncu.Paint += Oyuncu_Paint;
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -39,6 +38,28 @@ namespace FlappyBird
                 pnlOyun.ClientSize.Width, pnlZemin.Top);
             lblKontrol.Text = "Yeni Oyun ile başla · W ile yüksel";
             EkraniGuncelle();
+            tmrImza.Start();
+        }
+
+        private void ImzaRengi_Tick(object sender, EventArgs e)
+        {
+            const double tamTur = 2 * Math.PI;
+            const double kanalAraligi = tamTur / 3;
+            imzaRenkAcisi = (imzaRenkAcisi + 0.035) % tamTur;
+            lblImza.ForeColor = Color.FromArgb(
+                ImzaRenkKanali(imzaRenkAcisi),
+                ImzaRenkKanali(imzaRenkAcisi + kanalAraligi),
+                ImzaRenkKanali(imzaRenkAcisi + 2 * kanalAraligi));
+
+            lblGitHub.ForeColor = Color.FromArgb(
+                ImzaRenkKanali(imzaRenkAcisi),
+                ImzaRenkKanali(imzaRenkAcisi + kanalAraligi),
+                ImzaRenkKanali(imzaRenkAcisi + 2 * kanalAraligi));
+        }
+
+        private static int ImzaRenkKanali(double aci)
+        {
+            return (int)Math.Round(95 + 55 * Math.Sin(aci));
         }
 
         private void YeniOyun_Click(object sender, EventArgs e)
@@ -141,19 +162,5 @@ namespace FlappyBird
             altPanel.Bounds = Rectangle.Round(engel.AltSinirlar);
         }
 
-        private void Oyuncu_Paint(object sender, PaintEventArgs e)
-        {
-            // Uygulamaya ait küçük kuş çizimi, PictureBox boyutuyla birlikte ölçeklenir.
-            Graphics cizim = e.Graphics;
-            cizim.SmoothingMode = SmoothingMode.AntiAlias;
-            cizim.ScaleTransform(picOyuncu.Width / 30f, picOyuncu.Height / 30f);
-            cizim.FillPolygon(Brushes.DarkOrange,
-                new[] { new Point(23, 11), new Point(30, 15), new Point(23, 19) });
-            cizim.FillEllipse(Brushes.Goldenrod, 1, 2, 25, 26);
-            cizim.FillEllipse(Brushes.Gold, 2, 2, 23, 23);
-            cizim.FillEllipse(Brushes.Orange, 3, 14, 13, 9);
-            cizim.FillEllipse(Brushes.White, 16, 6, 8, 9);
-            cizim.FillEllipse(Brushes.MidnightBlue, 20, 8, 3, 5);
-        }
     }
 }
