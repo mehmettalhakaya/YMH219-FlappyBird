@@ -1,8 +1,12 @@
-# Kuş Uçuşu
+# FlappyBird
 
-YMH 219 Nesne Tabanlı Programlama dersi için C# ve Windows Forms ile geliştirilen bir engellerden geçme oyunu. Oyuncu W tuşuyla kuşu yükseltir ve iki hareketli engel grubunun arasından geçerek puan toplar. Kuş çizimi uygulama içinde System.Drawing ile oluşturulur.
+C# ve Windows Forms ile geliştirilen bir engellerden geçme oyunu. Oyuncu W tuşuyla kuşu yükseltir ve iki hareketli engel grubunun arasından geçerek puan toplar. Kuş ikonu, şeffaf arka planlı bir PNG olarak uygulamaya gömülüdür.
 
-## Öğrenci
+## Oynanış
+
+![FlappyBird oynanışı](docs/images/oynanis.gif)
+
+## Geliştirici
 
 Mehmet Talha Kaya — 250542009
 
@@ -10,7 +14,7 @@ Mehmet Talha Kaya — 250542009
 
 - C# ve .NET Framework 4.7.2
 - Windows Forms
-- System.Drawing ile uygulamaya ait kuş çizimi ve dikdörtgen çarpışma kontrolü
+- System.Drawing ile şeffaf PNG gösterimi ve dikdörtgen çarpışma kontrolü
 - Windows Forms Timer ve Stopwatch ile oyun döngüsü
 - Git ve GitHub
 
@@ -36,6 +40,7 @@ Visual Studio Developer PowerShell üzerinden derlemek için `msbuild FlappyBird
 - **Yeniden Başlat** konumu, hızı, engelleri, skoru ve puanlama bilgilerini sıfırlar. Oyun sırasında **Yeni Oyun** da yeni bir tur başlatır.
 - Başka pencereye geçilince oyun bekler. Oyun penceresine dönülünce devam eder.
 - Uygulama standart kullanıcı hesabıyla çalışır.
+- Formun altındaki GitHub ve `mtkaya.me` yazıları oyun durumundan bağımsız, yumuşak renk geçişleriyle gösterilir.
 
 ## Sınıf yapısı
 
